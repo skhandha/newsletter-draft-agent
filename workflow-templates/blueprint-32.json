@@ -1,0 +1,131 @@
+{
+  "name": "Newsletter 1/2 📰",
+  "flow": [
+    {
+      "id": 1,
+      "module": "rss:ActionReadArticles",
+      "version": 4,
+      "parameters": {
+        "include": []
+      },
+      "mapper": {
+        "url": "REPLACE_WITH_RESOURCE_URL",
+        "gzip": true,
+        "password": "",
+        "username": "",
+        "maxResults": "REPLACE_WITH_MAXRESULTS",
+        "filterDateTo": "",
+        "filterDateFrom": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionGetFile",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false
+      },
+      "mapper": {
+        "url": "{{1.url}}",
+        "method": "REPLACE_WITH_METHOD",
+        "serializeUrl": false,
+        "shareCookies": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "regexp:HTMLToText",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "html": "{{5.data}}",
+        "newline": "REPLACE_WITH_NEWLINE",
+        "uppercaseHeadings": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "role": "assistant",
+        "message": "{{6.text}}",
+        "assistantId": "REPLACE_WITH_ASSISTANTID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 11,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "role": "assistant",
+        "message": "{{6.text}}",
+        "assistantId": "REPLACE_WITH_ASSISTANTID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "module": "airtable:ActionCreateRecord",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "base": "REPLACE_WITH_BASE",
+        "table": "REPLACE_WITH_TABLE",
+        "record": {
+          "fld0Fip4augXoWvyf": "{{1.url}}",
+          "fldMOkKxGgM7SSswc": "{{11.result}}",
+          "fldqXp33DCHx2i77k": "{{10.result}}"
+        },
+        "typecast": false,
+        "useColumnId": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    }
+  }
+}

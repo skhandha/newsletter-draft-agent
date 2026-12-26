@@ -1,0 +1,75 @@
+{
+  "workflow": "Newsletter 1/2 📰",
+  "platform": "Make.com",
+  "sequence": [
+    {
+      "id": 1,
+      "module": "rss:ActionReadArticles",
+      "configuration_fields": [
+        "filterDateFrom",
+        "filterDateTo",
+        "gzip",
+        "include",
+        "maxResults",
+        "password",
+        "url",
+        "username"
+      ],
+      "branches": []
+    },
+    {
+      "id": 5,
+      "module": "http:ActionGetFile",
+      "configuration_fields": [
+        "handleErrors",
+        "method",
+        "serializeUrl",
+        "shareCookies",
+        "url"
+      ],
+      "branches": []
+    },
+    {
+      "id": 6,
+      "module": "regexp:HTMLToText",
+      "configuration_fields": [
+        "html",
+        "newline",
+        "uppercaseHeadings"
+      ],
+      "branches": []
+    },
+    {
+      "id": 10,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 11,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 8,
+      "module": "airtable:ActionCreateRecord",
+      "configuration_fields": [
+        "base",
+        "record",
+        "table",
+        "typecast",
+        "useColumnId"
+      ],
+      "branches": []
+    }
+  ]
+}

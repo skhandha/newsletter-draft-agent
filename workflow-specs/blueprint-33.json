@@ -1,0 +1,110 @@
+{
+  "workflow": "Newsletter 2/2 📰",
+  "platform": "Make.com",
+  "sequence": [
+    {
+      "id": 1,
+      "module": "airtable:TriggerWatchRecords",
+      "configuration_fields": [
+        "base",
+        "config",
+        "formula",
+        "maxRecords",
+        "table",
+        "useColumnId",
+        "view"
+      ],
+      "branches": []
+    },
+    {
+      "id": 14,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 15,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 24,
+      "module": "openai-gpt-3:CreateCompletion",
+      "configuration_fields": [
+        "max_tokens",
+        "messages",
+        "model",
+        "n_completions",
+        "response_format",
+        "select",
+        "temperature",
+        "top_p"
+      ],
+      "branches": []
+    },
+    {
+      "id": 16,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 17,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 18,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 22,
+      "module": "google-docs:createADocument",
+      "configuration_fields": [
+        "content",
+        "destination",
+        "folderId",
+        "footer",
+        "header",
+        "name"
+      ],
+      "branches": []
+    },
+    {
+      "id": 23,
+      "module": "airtable:ActionCreateRecord",
+      "configuration_fields": [
+        "base",
+        "record",
+        "table",
+        "typecast",
+        "useColumnId"
+      ],
+      "branches": []
+    }
+  ]
+}
